@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "doccompiler-mcp"
+version = "0.1.0"
+description = "A local-first MCP document compiler for token-efficient LLM context"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = [
+  "fastmcp>=2.0,<3",
+  "pydantic>=2.7,<3",
+]
+
+[project.optional-dependencies]
+parsers = [
+  "markitdown>=0.1.1",
+  "pypdf>=5,<7",
+  "python-docx>=1.1,<2",
+  "python-pptx>=1.0,<2",
+]
+tokens = ["tiktoken>=0.8,<1"]
+dev = ["pytest>=8,<9", "pytest-asyncio>=0.24,<1"]
+
+[project.scripts]
+docmcp = "doccompiler_mcp.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/doccompiler_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
